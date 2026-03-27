@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>吳哲宇 - 個人履歷</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+
+  :root {
+    --bg-dark: #070928; /* 深藍色背景 */
+    --text-main: #ffffff;
+    --text-muted: #b0b3c6;
+    --accent-color: #f26659; /* 珊瑚紅/橘色 */
+    --accent-gradient: linear-gradient(135deg, #f26659 0%, #fbd07c 100%);
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Noto Sans TC', sans-serif;
+    margin: 0;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  /* 主容器外框 */
+  .resume-wrapper {
+    width: 100%;
+    max-width: 1000px;
+    border: 3px solid #ffffff;
+    padding: 60px 40px;
+    position: relative;
+    box-sizing: border-box;
+  }
+
+  .resume-container {
+    display: flex;
+    gap: 40px;
+  }
+
+  /* 左側欄位 */
+  .col-left {
+    flex: 0 0 40%;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  /* 右側欄位 */
+  .col-right {
+    flex: 1;
+    position: relative;
+  }
+
+  /* 中間分隔線 */
+  .divider {
+    width: 1px;
+    background-color: var(--accent-color);
+    margin: 0 10px;
+  }
+
+  h1, h2, h3, p {
+    margin: 0;
+  }
+
+  /* --- 左側內容樣式 --- */
+  .header h1 {
+    font-size: 2.5rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  .header .subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .header .desc {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 15px;
+  }
+
+  .btn {
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border-radius: 2px;
+    cursor: pointer;
+    border: 1px solid var(--accent-color);
+  }
+
+  .btn-primary {
+    background-color: var(--accent-color);
+    color: white;
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    color: white;
+  }
+
+  /* 區塊標題共用樣式 */
+  .section-title {
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 20px;
+    line-height: 1.4;
+    color: var(--text-muted);
+  }
+  .section-title span {
+    display: block;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+  .section-title span::after {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 4px;
+    background-color: var(--accent-color);
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+
+  /* 圓形技能圖表 */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    text-align: center;
+  }
+
+  .skill-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .circle-chart {
+    width: 50px; /* 微調大一點點，讓百分比文字更好放 */
+    height: 50px;
+    border-radius: 50%;
+    background: conic-gradient(var(--accent-color) var(--p), transparent 0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative; /* 必須加上 relative，作為內部絕對定位的參考點 */
+  }
+
+  .circle-chart::before {
+    content: "";
+    width: 40px; 
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--bg-dark); 
+    position: absolute; /* 改為絕對定位，避免擠壓到文字 */
+  }
+
+  /* 新增百分比文字樣式 */
+  .circle-chart .percent {
+    position: relative;
+    z-index: 1; /* 確保文字浮在黑色的 ::before 內圈之上 */
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--text-main);
+  }
+
+  .skill-item p {
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  /* 長條圖技能 */
+  .prog-skills-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .prog-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .prog-item span {
+    font-size: 0.85rem;
+    width: 80px;
+  }
+
+  .bar-bg {
+    flex: 1;
+    height: 8px;
+    border: 1px solid var(--accent-color);
+    border-radius: 10px;
+    padding: 1px;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background-color: var(--accent-color);
+    border-radius: 10px;
+  }
+
+  /* --- 右側內容樣式 --- */
+  
+  .gradient-box {
+    position: absolute;
+    top: -20px;
+    right: 0;
+    width: 150px;
+    height: 90px;
+    background: var(--accent-gradient);
+    border-radius: 8px 0 0 8px;
+    opacity: 0.9;
+  }
+
+  .experience-section {
+    margin-top: 50px; 
+    margin-bottom: 40px;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 15px;
+  }
+
+  .timeline-year {
+    font-size: 0.9rem;
+    color: white;
+    width: 40px;
+    flex-shrink: 0;
+  }
+
+  .timeline-content {
+    border-left: 1px solid rgba(255,255,255,0.2);
+    padding-left: 15px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .contest-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .contest-list li {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 800px) {
+    .resume-container {
+      flex-direction: column;
+    }
+    .divider {
+      width: 100%;
+      height: 1px;
+      margin: 20px 0;
+    }
+    .gradient-box {
+      display: none; 
+    }
+    .experience-section {
+      margin-top: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="resume-wrapper">
+  <div class="resume-container">
+    
+    <div class="col-left">
+      <div class="header">
+        <h1>吳哲宇</h1>
+        <p class="subtitle">動畫互動網頁特效入門 | 墨雨設計</p>
+        <br>
+        <p class="desc">
+          動畫互動網頁程式入門講師、墨雨設計<br>
+          Monoame Design 負責人、設計與網頁全端雙<br>
+          棲的工程師，為了有趣的想法赴湯蹈火。
+        </p>
+        <br>
+        <div class="btn-group">
+          <a href="#" class="btn btn-primary">作品集</a>
+          <a href="#" class="btn btn-outline">Github</a>
+        </div>
+      </div>
+
+      <div class="skills-section">
+        <h2 class="section-title">Skills<span>專業技能</span></h2>
+        <div class="skills-grid">
+          <div class="skill-item">
+            <div class="circle-chart" style="--p: 85%;">
+              <span class="percent">85%</span>
+            </div>
+            <p>前端網頁開發<br>(html/css/js)</p>
+          </div>
+          <div class="skill-item">
+            <div class="circle-chart" style="--p: 60%;">
+              <span class="percent">60%</span>
+            </div>
+            <p>後端網頁<br>(laravel)</p>
+          </div>
+          <div class="skill-item">
+            <div class="circle-chart" style="--p: 70%;">
+              <span class="percent">70%</span>
+            </div>
+            <p>平面設計<br>插畫</p>
+          </div>
+          <div class="skill-item">
+            <div class="circle-chart" style="--p: 80%;">
+              <span class="percent">80%</span>
+            </div>
+            <p>品牌視覺<br>規劃 (CIS)</p>
+          </div>
+          <div class="skill-item">
+            <div class="circle-chart" style="--p: 75%;">
+              <span class="percent">75%</span>
+            </div>
+            <p>介面/網頁<br>設計<br>(UI/UX)</p>
+          </div>
+          <div class="skill-item">
+            <div class="circle-chart" style="--p: 65%;">
+              <span class="percent">65%</span>
+            </div>
+            <p>AutoCAD<br>製圖/程式<br>開發<br>(Lisp)</p>
+          </div>
+          <div class="skill-item">
+            <div class="circle-chart" style="--p: 50%;">
+              <span class="percent">50%</span>
+            </div>
+            <p>3D建模彩<br>現</p>
+          </div>
+          <div class="skill-item">
+            <div class="circle-chart" style="--p: 85%;">
+              <span class="percent">85%</span>
+            </div>
+            <p>設計企劃/<br>專案管理</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="prog-skills-section">
+        <h2 class="section-title">Programming Skill<span>程式技能</span></h2>
+        <div class="prog-skills-list">
+          <div class="prog-item">
+            <span>C++</span>
+            <div class="bar-bg"><div class="bar-fill" style="width: 40%;"></div></div>
+          </div>
+          <div class="prog-item">
+            <span>VB.net</span>
+            <div class="bar-bg"><div class="bar-fill" style="width: 50%;"></div></div>
+          </div>
+          <div class="prog-item">
+            <span>AutoLisp</span>
+            <div class="bar-bg"><div class="bar-fill" style="width: 50%;"></div></div>
+          </div>
+          <div class="prog-item">
+            <span>Verilog</span>
+            <div class="bar-bg"><div class="bar-fill" style="width: 30%;"></div></div>
+          </div>
+          <div class="prog-item">
+            <span>Python</span>
+            <div class="bar-bg"><div class="bar-fill" style="width: 40%;"></div></div>
+          </div>
+          <div class="prog-item">
+            <span>Html/Css/Js</span>
+            <div class="bar-bg"><div class="bar-fill" style="width: 80%;"></div></div>
+          </div>
+          <div class="prog-item">
+            <span>Pug/Sass</span>
+            <div class="bar-bg"><div class="bar-fill" style="width: 80%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="col-right">
+      <div class="gradient-box"></div>
+      
+      <div class="experience-section">
+        <h2 class="section-title">Experience / Works<span>經歷與作品</span></h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-year">2014</div>
+            <div class="timeline-content">
+              <div>康師傅 活動用體感切醬料包遊戲 程式開發</div>
+              <div>交大電機 高中生專區 網頁設計 / 開發</div>
+              <div>長庚醫院 腎熟石患者 醫療治療新契機3D 動畫</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2015</div>
+            <div class="timeline-content">
+              <div>RemyMartin & Selinko 智慧酒瓶認證 UI/UX</div>
+              <div>Dyverse Studio 鈸響音樂 互動官網 設計 / 開發</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2016</div>
+            <div class="timeline-content">
+              <div>Complex Festival 複雜生活節互動官網 設計 / 開發</div>
+              <div>花旗聯合勸募官網 設計 / 開發</div>
+              <div>世界健康大會官網 設計 / 開發</div>
+              <div>雜學校展覽 網頁開發</div>
+              <div>開設動畫互動網頁程式入門線上課程</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2017</div>
+            <div class="timeline-content">
+              <div>台北聲音地景計畫官網 設計 / 開發</div>
+              <div>工研院綠能所 節電官網 設計/開發</div>
+              <div>睿軒 / 睿田生技公司官網開發</div>
+              <div>D-school 台大創新設計學院網站 設計 / 開發</div>
+              <div>開設動畫互動網頁特效入門線上課程</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contest-section">
+        <h2 class="section-title">Contests<span>比賽經歷</span></h2>
+        <ul class="contest-list">
+          <li>宏碁數位創作獎第五屆首獎</li>
+          <li>宏碁數位創作獎第六屆首獎</li>
+          <li>宏碁數位創作獎第七屆首獎暨評審團大獎</li>
+          <li>宏碁數位創作獎第八屆優勝</li>
+          <li>宏碁數位創作獎第九屆首獎暨評審團大獎</li>
+          <li>智慧鐵人競賽高職組首獎</li>
+          <li>梅竹黑客松 微軟組首獎</li>
+          <li>經濟部智慧城市黑客松 實踐組首獎</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
